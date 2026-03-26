@@ -191,10 +191,8 @@ function DashboardContent() {
         </RevealSection>
       )}
 
-      <div className="dash-grid" style={{ gridTemplateColumns: '1fr' }}>
-        <SectionHeader title="AI Adoption Scale" color="#6366f1" />
-      </div>
-      <RevealSection className="dash-grid grid-2" style={{ marginBottom: 14 }}>
+      <SectionHeader title="AI Adoption Scale" color="#6366f1" />
+      <RevealSection className="dash-grid grid-2" style={{ marginBottom: 12 }}>
         <ChartCard num="01" title="Daily AI Prompt Volume" subtitle="Total prompts per day across observation window" color="#6366f1" narrative={NARRATIVES.area}>
           <DailyAreaChart data={data.dailyTotals} />
         </ChartCard>
@@ -205,11 +203,9 @@ function DashboardContent() {
 
       {showCognitive && (
         <>
-          <div className="dash-grid" style={{ gridTemplateColumns: '1fr' }}>
-            <SectionHeader title="The Cognitive Divide" color="#f59e0b" />
-          </div>
+          <SectionHeader title="The Cognitive Divide" color="#f59e0b" />
           {data.waffle && (
-            <RevealSection className="dash-grid grid-2" style={{ marginBottom: 14 }}>
+            <RevealSection className="dash-grid grid-2" style={{ marginBottom: 12 }}>
               <ChartCard num="03" title="Verification Waffle" subtitle="Each cell = 1% of all AI outputs" color="#f59e0b" narrative={NARRATIVES.waffle}>
                 <WaffleChart data={data.waffle} />
               </ChartCard>
@@ -218,7 +214,7 @@ function DashboardContent() {
               </ChartCard>
             </RevealSection>
           )}
-          <RevealSection className="dash-grid" style={{ gridTemplateColumns: '1fr', marginBottom: 14 }}>
+          <RevealSection className="dash-grid" style={{ gridTemplateColumns: '1fr', marginBottom: 12 }}>
             <ChartCard num="05" title="AI Reliance vs. Verification Rate" subtitle="Per-student averages across observation window" color="#f59e0b" narrative={NARRATIVES.scatter}>
               <ScatterPlotChart data={data.perUser} />
             </ChartCard>
@@ -228,15 +224,13 @@ function DashboardContent() {
 
       {showPhysical && (
         <>
-          <div className="dash-grid" style={{ gridTemplateColumns: '1fr' }}>
-            <SectionHeader title="Physical Health Toll" color="#ef4444" />
-          </div>
-          <RevealSection className="dash-grid" style={{ gridTemplateColumns: '1fr', marginBottom: 14 }}>
+          <SectionHeader title="Physical Health Toll" color="#ef4444" />
+          <RevealSection className="dash-grid" style={{ gridTemplateColumns: '1fr', marginBottom: 12 }}>
             <ChartCard num="06" title="Eye Dryness by Session Duration × Day" subtitle="Severity score (0–10) across 15 observation days" color="#ef4444" narrative={NARRATIVES.heatmap}>
               <HeatmapChart data={data.heatmap} />
             </ChartCard>
           </RevealSection>
-          <RevealSection className="dash-grid grid-2" style={{ marginBottom: 14 }}>
+          <RevealSection className="dash-grid grid-2" style={{ marginBottom: 12 }}>
             <ChartCard num="07" title="Screen Time vs. Physical Symptoms" subtitle="Bubble size = daily AI prompt volume" color="#ef4444" narrative={NARRATIVES.bubble}>
               <BubbleScatter data={data.bubbleScatter} />
             </ChartCard>
@@ -249,10 +243,8 @@ function DashboardContent() {
 
       {showSocial && (
         <>
-          <div className="dash-grid" style={{ gridTemplateColumns: '1fr' }}>
-            <SectionHeader title="Social & Emotional Landscape" color="#a855f7" />
-          </div>
-          <RevealSection className="dash-grid grid-2" style={{ marginBottom: 14 }}>
+          <SectionHeader title="Social & Emotional Landscape" color="#a855f7" />
+          <RevealSection className="dash-grid grid-2" style={{ marginBottom: 12 }}>
             <ChartCard num="09" title="Social Behavior Landscape" subtitle="Frequency of AI-mediated social behaviors" color="#a855f7" narrative={NARRATIVES.packed}>
               <PackedBubble data={data.packedBubble} />
             </ChartCard>
@@ -263,9 +255,7 @@ function DashboardContent() {
         </>
       )}
 
-      <div className="dash-grid" style={{ gridTemplateColumns: '1fr' }}>
-        <CascadeEffect />
-      </div>
+      <CascadeEffect />
 
       <footer className="dash-footer">
         Eastbrook Youth AI Well-Being Study &middot; Week 7 AS-IS Analysis &middot; Days 1–15 &middot; 400 Students<br />

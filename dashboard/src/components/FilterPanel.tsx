@@ -50,20 +50,20 @@ export default function FilterPanel({ filters, onChange }: Props) {
   };
 
   return (
-    <div style={{ marginBottom: 16 }}>
+    <div style={{ marginBottom: 0 }}>
       <button
         onClick={() => setCollapsed(!collapsed)}
         style={{
           background: 'none',
           border: 'none',
           color: 'rgba(148,163,184,0.6)',
-          fontSize: '0.7rem',
+          fontSize: '0.65rem',
           fontWeight: 600,
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
-          gap: 6,
-          padding: '4px 0',
+          gap: 5,
+          padding: '2px 0',
           marginBottom: collapsed ? 0 : 4,
           letterSpacing: '0.06em',
           textTransform: 'uppercase' as const,
@@ -73,13 +73,13 @@ export default function FilterPanel({ filters, onChange }: Props) {
           display: 'inline-block',
           transform: collapsed ? 'rotate(-90deg)' : 'rotate(0deg)',
           transition: 'transform 0.2s',
-          fontSize: '0.6rem',
+          fontSize: '0.55rem',
         }}>&#9660;</span>
         Filters
       </button>
 
       <div style={{
-        maxHeight: collapsed ? 0 : 200,
+        maxHeight: collapsed ? 0 : 80,
         overflow: 'hidden',
         transition: 'max-height 0.3s ease, opacity 0.3s ease',
         opacity: collapsed ? 0 : 1,
