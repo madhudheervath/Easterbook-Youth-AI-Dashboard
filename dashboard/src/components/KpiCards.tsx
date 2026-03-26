@@ -43,10 +43,42 @@ function AnimNum({ target, suffix = '', decimals = 0, color }: { target: number;
 }
 
 const KPIS = [
-  { key: 'totalDailyPrompts', label: 'Total Daily AI Prompts', suffix: '', decimals: 0, color: '#6366f1', sub: 'across all students per day' },
-  { key: 'avgScreenTime', label: 'Avg Screen Time', suffix: ' hrs', decimals: 1, color: '#f59e0b', sub: 'per student per day' },
-  { key: 'avgVerificationRate', label: 'Verification Rate', suffix: '%', decimals: 0, color: '#ef4444', sub: 'of AI outputs fact-checked' },
-  { key: 'avgEyeDryness', label: 'Eye Dryness Score', suffix: ' / 10', decimals: 1, color: '#a855f7', sub: 'average severity rating' },
+  {
+    key: 'totalDailyPrompts' as const,
+    label: 'Total Daily AI Prompts',
+    suffix: '',
+    decimals: 0,
+    color: '#6366f1',
+    sub: 'across all students per day',
+    benchmark: 'Peer baseline: 64% daily chatbot users · Pew 2025',
+  },
+  {
+    key: 'avgScreenTime' as const,
+    label: 'Avg Screen Time',
+    suffix: ' hrs',
+    decimals: 1,
+    color: '#f59e0b',
+    sub: 'per student per day',
+    benchmark: 'Risk threshold: >5 hrs/day · Almutairi et al. 2024',
+  },
+  {
+    key: 'avgVerificationRate' as const,
+    label: 'Verification Rate',
+    suffix: '%',
+    decimals: 0,
+    color: '#ef4444',
+    sub: 'of AI outputs fact-checked',
+    benchmark: 'Benchmark concern: <60% · Zhang et al. 2024',
+  },
+  {
+    key: 'avgEyeDryness' as const,
+    label: 'Eye Dryness Score',
+    suffix: ' / 10',
+    decimals: 1,
+    color: '#a855f7',
+    sub: 'average severity rating',
+    benchmark: 'Clinical concern: >5/10 · Rajani et al. 2022',
+  },
 ] as const;
 
 export default function KpiCards({ stats }: { stats: HeroStats }) {
@@ -57,6 +89,7 @@ export default function KpiCards({ stats }: { stats: HeroStats }) {
           <span className="kpi-label">{k.label}</span>
           <AnimNum target={stats[k.key]} suffix={k.suffix} decimals={k.decimals} color={k.color} />
           <span className="kpi-sub">{k.sub}</span>
+          <span className="kpi-benchmark">{k.benchmark}</span>
         </div>
       ))}
     </>
