@@ -24,9 +24,8 @@ body {
 }
 
 .dashboard {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 24px 40px;
+  width: 100%;
+  padding: 0 clamp(12px, 2vw, 40px) clamp(24px, 3vh, 56px);
 }
 
 /* ── Header ───────────────────────────────────────────────── */
@@ -35,9 +34,9 @@ body {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 20px 0 14px;
-  margin-bottom: 8px;
-  gap: 20px;
+  padding: clamp(10px, 1.5vh, 22px) 0 clamp(8px, 1vh, 16px);
+  margin-bottom: clamp(4px, 0.5vh, 10px);
+  gap: clamp(10px, 1.5vw, 24px);
 }
 
 .dash-header-left {
@@ -47,7 +46,7 @@ body {
 }
 
 .dash-title {
-  font-size: 1.55rem;
+  font-size: clamp(1.1rem, 2vw, 1.65rem);
   font-weight: 800;
   color: #f1f5f9;
   letter-spacing: -0.03em;
@@ -58,7 +57,7 @@ body {
 }
 
 .dash-subtitle {
-  font-size: 0.72rem;
+  font-size: clamp(0.55rem, 0.8vw, 0.75rem);
   color: rgba(148, 163, 184, 0.55);
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -67,12 +66,12 @@ body {
 .dataset-badge {
   flex-shrink: 0;
   margin-top: 4px;
-  padding: 6px 14px;
+  padding: clamp(4px, 0.5vh, 8px) clamp(8px, 1vw, 16px);
   border-radius: 20px;
   border: 1px solid rgba(99,102,241,0.35);
   background: rgba(99,102,241,0.08);
   color: #a5b4fc;
-  font-size: 0.62rem;
+  font-size: clamp(0.5rem, 0.65vw, 0.65rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -84,16 +83,16 @@ body {
 .filter-panel {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: clamp(8px, 1vw, 16px);
   flex-wrap: nowrap;
   overflow-x: auto;
-  padding: 10px 14px;
-  border-radius: 10px;
+  padding: clamp(7px, 0.8vh, 12px) clamp(10px, 1.2vw, 18px);
+  border-radius: clamp(8px, 1vw, 12px);
   background: rgba(255,255,255,0.03);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255,255,255,0.06);
-  margin-bottom: 12px;
+  margin-bottom: clamp(8px, 1vh, 14px);
   scrollbar-width: none;
 }
 
@@ -196,7 +195,7 @@ body {
 
 .dash-grid {
   display: grid;
-  gap: 14px;
+  gap: clamp(8px, 1vw, 16px);
 }
 
 .grid-4 {
@@ -228,11 +227,12 @@ body {
   .grid-3 { grid-template-columns: 1fr 1fr; }
 }
 
+@media (max-width: 900px) {
+  .grid-2, .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 768px) {
-  .grid-4, .grid-3, .grid-2, .grid-2-1, .grid-1-2 {
-    grid-template-columns: 1fr;
-  }
-  .dashboard { padding: 0 12px 24px; }
+  .grid-4, .grid-3 { grid-template-columns: 1fr; }
   .filter-panel { flex-direction: column; align-items: flex-start; }
   .dash-header { flex-direction: column; align-items: flex-start; }
   .dataset-badge { align-self: flex-start; }
@@ -245,8 +245,8 @@ body {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 14px;
-  padding: 20px 22px;
+  border-radius: clamp(10px, 1vw, 16px);
+  padding: clamp(12px, 1.5vw, 22px) clamp(12px, 1.8vw, 24px);
   position: relative;
   overflow: hidden;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -260,8 +260,8 @@ body {
 .card-flat {
   background: rgba(255,255,255,0.02);
   border: 1px solid rgba(255,255,255,0.04);
-  border-radius: 14px;
-  padding: 20px 22px;
+  border-radius: clamp(10px, 1vw, 16px);
+  padding: clamp(12px, 1.5vw, 22px) clamp(12px, 1.8vw, 24px);
 }
 
 /* ── KPI cards ────────────────────────────────────────────── */
@@ -281,7 +281,7 @@ body {
 }
 
 .kpi-value {
-  font-size: 1.8rem;
+  font-size: clamp(1.2rem, 2.2vw, 2rem);
   font-weight: 800;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
@@ -300,11 +300,15 @@ body {
   border-radius: 20px;
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.07);
-  font-size: 0.6rem;
+  font-size: clamp(0.52rem, 0.6vw, 0.63rem);
   color: rgba(148,163,184,0.5);
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 /* ── Section header ───────────────────────────────────────── */
@@ -313,7 +317,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 0 6px;
+  padding: clamp(5px, 0.7vh, 10px) 0 clamp(4px, 0.5vh, 8px);
 }
 
 .section-dot {
@@ -338,12 +342,16 @@ body {
 
 /* ── Chart card shell (BorrowBox-style) ───────────────────── */
 
+.section-gap {
+  margin-bottom: clamp(8px, 1vh, 14px);
+}
+
 .chart-card-shell {
   background: rgba(255,255,255,0.03);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 14px;
+  border-radius: clamp(10px, 1vw, 16px);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -358,8 +366,8 @@ body {
 .chart-card-header {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 16px 20px 12px;
+  gap: clamp(8px, 1vw, 14px);
+  padding: clamp(10px, 1.2vh, 18px) clamp(12px, 1.5vw, 22px) clamp(8px, 1vh, 14px);
   border-bottom: 1px solid rgba(255,255,255,0.04);
 }
 
@@ -420,11 +428,11 @@ body {
 /* ── Chart narrative (What the data shows) ────────────────── */
 
 .chart-narrative {
-  padding: 12px 18px 14px;
+  padding: clamp(8px, 1vh, 14px) clamp(12px, 1.5vw, 20px) clamp(10px, 1.2vh, 16px);
   border-top: 1px solid rgba(255,255,255,0.05);
   border-left: 3px solid #6366f1;
   background: rgba(255,255,255,0.015);
-  font-size: 0.685rem;
+  font-size: clamp(0.6rem, 0.7vw, 0.72rem);
   color: rgba(148,163,184,0.7);
   line-height: 1.65;
 }

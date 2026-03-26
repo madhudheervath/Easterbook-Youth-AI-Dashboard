@@ -178,13 +178,13 @@ function DashboardContent() {
       <FilterPanel filters={filters} onChange={setFilters} />
 
       {data.heroStats && (
-        <RevealSection className="dash-grid grid-4" style={{ marginBottom: 14 }}>
+        <RevealSection className="dash-grid grid-4 section-gap">
           <KpiCards stats={data.heroStats} />
         </RevealSection>
       )}
 
       {data.heroStats && (
-        <RevealSection className="dash-grid grid-3" style={{ marginBottom: 14 }}>
+        <RevealSection className="dash-grid grid-3 section-gap">
           <GaugeCard label="Screen Time" value={data.heroStats.avgScreenTime} max={10} unit=" hrs" color="#f59e0b" sublabel="Average daily hours" />
           <GaugeCard label="Verification Rate" value={data.heroStats.avgVerificationRate} max={100} unit="%" color="#ef4444" sublabel="Fact-checking frequency" />
           <GaugeCard label="Eye Dryness" value={data.heroStats.avgEyeDryness} max={10} unit="" color="#a855f7" sublabel="Severity score (0-10)" />
@@ -192,7 +192,7 @@ function DashboardContent() {
       )}
 
       <SectionHeader title="AI Adoption Scale" color="#6366f1" />
-      <RevealSection className="dash-grid grid-2" style={{ marginBottom: 12 }}>
+      <RevealSection className="dash-grid grid-2 section-gap">
         <ChartCard num="01" title="Daily AI Prompt Volume" subtitle="Total prompts per day across observation window" color="#6366f1" narrative={NARRATIVES.area}>
           <DailyAreaChart data={data.dailyTotals} />
         </ChartCard>
@@ -205,7 +205,7 @@ function DashboardContent() {
         <>
           <SectionHeader title="The Cognitive Divide" color="#f59e0b" />
           {data.waffle && (
-            <RevealSection className="dash-grid grid-2" style={{ marginBottom: 12 }}>
+            <RevealSection className="dash-grid grid-2 section-gap">
               <ChartCard num="03" title="Verification Waffle" subtitle="Each cell = 1% of all AI outputs" color="#f59e0b" narrative={NARRATIVES.waffle}>
                 <WaffleChart data={data.waffle} />
               </ChartCard>
@@ -214,7 +214,7 @@ function DashboardContent() {
               </ChartCard>
             </RevealSection>
           )}
-          <RevealSection className="dash-grid" style={{ gridTemplateColumns: '1fr', marginBottom: 12 }}>
+          <RevealSection className="dash-grid section-gap" style={{ gridTemplateColumns: '1fr' }}>
             <ChartCard num="05" title="AI Reliance vs. Verification Rate" subtitle="Per-student averages across observation window" color="#f59e0b" narrative={NARRATIVES.scatter}>
               <ScatterPlotChart data={data.perUser} />
             </ChartCard>
@@ -225,12 +225,12 @@ function DashboardContent() {
       {showPhysical && (
         <>
           <SectionHeader title="Physical Health Toll" color="#ef4444" />
-          <RevealSection className="dash-grid" style={{ gridTemplateColumns: '1fr', marginBottom: 12 }}>
+          <RevealSection className="dash-grid section-gap" style={{ gridTemplateColumns: '1fr' }}>
             <ChartCard num="06" title="Eye Dryness by Session Duration × Day" subtitle="Severity score (0–10) across 15 observation days" color="#ef4444" narrative={NARRATIVES.heatmap}>
               <HeatmapChart data={data.heatmap} />
             </ChartCard>
           </RevealSection>
-          <RevealSection className="dash-grid grid-2" style={{ marginBottom: 12 }}>
+          <RevealSection className="dash-grid grid-2 section-gap">
             <ChartCard num="07" title="Screen Time vs. Physical Symptoms" subtitle="Bubble size = daily AI prompt volume" color="#ef4444" narrative={NARRATIVES.bubble}>
               <BubbleScatter data={data.bubbleScatter} />
             </ChartCard>
@@ -244,7 +244,7 @@ function DashboardContent() {
       {showSocial && (
         <>
           <SectionHeader title="Social & Emotional Landscape" color="#a855f7" />
-          <RevealSection className="dash-grid grid-2" style={{ marginBottom: 12 }}>
+          <RevealSection className="dash-grid grid-2 section-gap">
             <ChartCard num="09" title="Social Behavior Landscape" subtitle="Frequency of AI-mediated social behaviors" color="#a855f7" narrative={NARRATIVES.packed}>
               <PackedBubble data={data.packedBubble} />
             </ChartCard>
