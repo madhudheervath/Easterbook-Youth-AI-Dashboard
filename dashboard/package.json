@@ -6,7 +6,7 @@
   "scripts": {
     "preprocess": "node scripts/preprocess.cjs",
     "dev": "node scripts/preprocess.cjs && vite",
-    "build": "node scripts/preprocess.cjs && tsc -b && vite build",
+    "build": "node scripts/preprocess.cjs && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },

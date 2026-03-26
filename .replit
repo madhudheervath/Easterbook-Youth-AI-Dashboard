@@ -37,4 +37,4 @@ externalPort = 80
 [deployment]
 deploymentTarget = "autoscale"
 run = ["sh", "-c", "cd dashboard && node serve.cjs"]
-build = ["sh", "-c", "cd dashboard && node scripts/preprocess.cjs && npm run build"]
+build = ["sh", "-c", "cd dashboard && npm install && npm run build"]
