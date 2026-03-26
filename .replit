@@ -35,6 +35,7 @@ localPort = 5000
 externalPort = 80
 
 [deployment]
-deploymentTarget = "autoscale"
+deploymentTarget = "static"
 run = ["sh", "-c", "cd dashboard && node serve.cjs"]
 build = ["sh", "-c", "cd dashboard && npm install && npm run build"]
+publicDir = "dashboard/dist"
