@@ -102,6 +102,44 @@ Each section has a narrative callout providing data-driven storytelling context.
 - Age group filter updates ALL charts live via precomputed age_filtered.json
 - Chart layouts use deterministic positioning (seeded RNG) for visual stability
 
+## MVP Prototype (Separate App)
+
+A standalone light-themed React app demonstrating the proposed TO-BE intervention platform.
+
+- **Location**: `prototype/` directory (completely separate from dashboard)
+- **Port**: 3001
+- **Workflow**: "Start prototype" (`cd prototype && npm run dev`)
+- **Theme**: Light blue/white (--navy: #1E3A5F, --accent: #3B82F6)
+- **Dependencies**: react, react-dom, react-router-dom, recharts (own package.json)
+
+### Pages
+1. **Landing** (`/`) — Hero, 3 feature cards, 5-step pipeline diagram, KPI stats
+2. **Student Portal** (`/student`) — Session log form with live risk scoring (formula: duration*0.35 + prompts*0.8 + verification penalty, capped 0-100)
+3. **Educator Console** (`/educator`) — 15-student roster table, color-coded risk, nudge modal with 3 intervention templates, 7-day trend chart
+4. **Data Pipeline** (`/pipeline`) — Animated 5-stage pipeline demo with sample JSON at each stage
+5. **RACI Matrix** (`/matrix`) — Responsibility matrix table, narrative, project timeline
+
+### Prototype File Structure
+```
+prototype/
+├── index.html
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+├── src/
+│   ├── main.tsx
+│   ├── App.tsx
+│   ├── index.css
+│   ├── components/
+│   │   └── ProtoLayout.tsx    # Sticky navbar + floating help panel
+│   └── pages/
+│       ├── Landing.tsx
+│       ├── Student.tsx
+│       ├── Educator.tsx
+│       ├── Pipeline.tsx
+│       └── Matrix.tsx
+```
+
 ## User Preferences
 
 - Week 7 = AS-IS only, no TO-BE data anywhere in the dashboard
