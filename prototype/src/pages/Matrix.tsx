@@ -125,6 +125,12 @@ export default function Matrix() {
         </div>
       </div>
 
+      <div style={{ textAlign: 'center', marginTop: 20, marginBottom: 8 }}>
+        <button className="btn btn-outline btn-sm" onClick={() => window.print()}>
+          🖨 Print / Export to PDF
+        </button>
+      </div>
+
       <div className="footer-stamp">
         Updated: Week 7 &middot; Saint Louis University MIF 2026 &middot; Information Systems &middot; Dr. Tatiana Cardona
       </div>

@@ -50,28 +50,30 @@ export default function ProtoLayout({ children }: { children: ReactNode }) {
               <div className="help-step-num">1</div>
               <div className="help-step-text">
                 <h3>Student Logs a Session</h3>
-                <p>Navigate to the Student Portal and fill out the session log form. The system instantly calculates a risk score based on duration, prompt count, and verification behavior.</p>
+                <p>Navigate to the <strong>Student Portal</strong> and fill out the session log form — select a subject, choose a task type, set duration and prompt count, then indicate whether you verified the AI output. The system instantly calculates a 0–100 risk score using the formula: <em>duration &times; 0.3 + prompts &times; 0.15 + verification penalty</em>. A colour-coded meter (green/amber/red) shows the result and contextual tips appear for high-risk sessions.</p>
+                <div style={{ background: '#F0F4FA', borderRadius: 8, padding: '10px 14px', marginTop: 8, fontSize: '0.78rem', color: 'var(--text-secondary)', border: '1px solid var(--border)' }}>
+                  <strong style={{ color: 'var(--navy)' }}>What you'll see:</strong> A form with subject dropdown, task type pills, duration slider, prompt count input, and verification toggles. Below: KPI tiles (sessions, avg duration, avg risk) and a scrollable recent-sessions list with risk badges.
+                </div>
               </div>
             </div>
             <div className="help-step">
               <div className="help-step-num">2</div>
               <div className="help-step-text">
-                <h3>Educator Sees Alerts</h3>
-                <p>The Educator Console shows a real-time roster of students with color-coded risk levels. High-risk students (score &gt; 70) are flagged red for immediate attention.</p>
+                <h3>Educator Monitors &amp; Intervenes</h3>
+                <p>The <strong>Educator Console</strong> shows a real-time roster of 15 students with colour-coded risk levels. Rows with risk &gt; 70 are highlighted red. Three class-level KPI cards (Avg Risk, Students at Risk, Avg Verification Rate) sit at the top, alongside a 7-day trend chart tracking daily class risk.</p>
+                <div style={{ background: '#F0F4FA', borderRadius: 8, padding: '10px 14px', marginTop: 8, fontSize: '0.78rem', color: 'var(--text-secondary)', border: '1px solid var(--border)' }}>
+                  <strong style={{ color: 'var(--navy)' }}>What you'll see:</strong> A full student roster table with name, grade, reliance type, risk score, last session time, and verification rate. Each row has a "Send Nudge" button that opens a modal with three pre-written intervention templates — Verification Reminder, Break Suggestion, or Counsellor Flag. On confirm, a toast notification appears.
+                </div>
               </div>
             </div>
             <div className="help-step">
               <div className="help-step-num">3</div>
               <div className="help-step-text">
-                <h3>Intervention is Sent</h3>
-                <p>Educators select an intervention template (Verification Reminder, Break Suggestion, or Counsellor Flag) and send it directly to the student's profile. The system records the action.</p>
-              </div>
-            </div>
-            <div className="help-step">
-              <div className="help-step-num">4</div>
-              <div className="help-step-text">
-                <h3>Data Pipeline</h3>
-                <p>Visit the Data Pipeline page to see how data flows from session log through risk scoring, aggregation, alerting, and intervention recording — the full system architecture in action.</p>
+                <h3>Data Pipeline &amp; Audit Trail</h3>
+                <p>The <strong>Data Pipeline</strong> page visualises how data flows through the system: from raw student session log &rarr; risk scoring engine &rarr; analytics aggregation &rarr; educator alert &rarr; intervention recorded. Click "Run Demo" to watch it animate stage-by-stage, or step through manually.</p>
+                <div style={{ background: '#F0F4FA', borderRadius: 8, padding: '10px 14px', marginTop: 8, fontSize: '0.78rem', color: 'var(--text-secondary)', border: '1px solid var(--border)' }}>
+                  <strong style={{ color: 'var(--navy)' }}>What you'll see:</strong> Five connected pipeline nodes with icons. Each stage reveals a "Sample Data" panel showing realistic JSON — the actual data structure at that point in the pipeline. Green checkmarks mark completed stages; a blue glow marks the active stage.
+                </div>
               </div>
             </div>
             <div style={{ textAlign: 'right', marginTop: 16 }}>
