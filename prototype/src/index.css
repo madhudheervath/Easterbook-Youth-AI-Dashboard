@@ -1,7 +1,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  background:#F0F4FA;
+  background:#F0F6FF;
   color:#1E293B;
   font-family:'Inter',system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
@@ -17,7 +17,7 @@ body{
   --green:#10B981;
   --amber:#F59E0B;
   --red:#EF4444;
-  --bg:#F0F4FA;
+  --bg:#F0F6FF;
   --card:#FFFFFF;
   --border:#E2E8F0;
   --text:#1E293B;

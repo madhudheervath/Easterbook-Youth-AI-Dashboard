@@ -91,7 +91,7 @@ export default function Landing() {
               👩‍🏫 Educator Console
             </Link>
             <Link to="/pipeline" className="btn" style={{ background: '#F59E0B', color: '#fff' }}>
-              ⚙️ Data Pipeline
+              🔧 Admin / Data Pipeline
             </Link>
           </div>
         </div>

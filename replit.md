@@ -114,7 +114,7 @@ A standalone light-themed React app demonstrating the proposed TO-BE interventio
 
 ### Pages
 1. **Landing** (`/`) — Hero, 3 feature cards, 5-step pipeline diagram, KPI stats
-2. **Student Portal** (`/student`) — Session log form with live risk scoring (formula: duration*0.35 + prompts*0.8 + verification penalty, capped 0-100)
+2. **Student Portal** (`/student`) — Session log form with live risk scoring (formula: duration*0.3 + prompts*0.15 + verification penalty, capped 0-100)
 3. **Educator Console** (`/educator`) — 15-student roster table, color-coded risk, nudge modal with 3 intervention templates, 7-day trend chart
 4. **Data Pipeline** (`/pipeline`) — Animated 5-stage pipeline demo with sample JSON at each stage
 5. **RACI Matrix** (`/matrix`) — Responsibility matrix table, narrative, project timeline
