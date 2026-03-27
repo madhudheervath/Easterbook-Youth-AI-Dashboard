@@ -1,8 +1,18 @@
 import { useState, type ReactNode } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
+
+function getRoleBadge(path: string): { label: string; color: string } {
+  if (path.startsWith('/student')) return { label: 'Student', color: '#3B82F6' }
+  if (path.startsWith('/educator')) return { label: 'Educator', color: '#10B981' }
+  if (path.startsWith('/pipeline')) return { label: 'Admin', color: '#F59E0B' }
+  if (path.startsWith('/matrix')) return { label: 'Admin', color: '#F59E0B' }
+  return { label: 'Visitor', color: '#94A3B8' }
+}
 
 export default function ProtoLayout({ children }: { children: ReactNode }) {
   const [helpOpen, setHelpOpen] = useState(false)
+  const location = useLocation()
+  const role = getRoleBadge(location.pathname)
 
   return (
     <>
@@ -16,6 +26,13 @@ export default function ProtoLayout({ children }: { children: ReactNode }) {
           <NavLink to="/educator" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Educator</NavLink>
           <NavLink to="/pipeline" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Data Pipeline</NavLink>
           <NavLink to="/matrix" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>RACI Matrix</NavLink>
+          <span style={{
+            padding: '3px 10px', borderRadius: 12, fontSize: '0.72rem',
+            fontWeight: 700, background: role.color, color: '#fff', marginLeft: 8,
+            whiteSpace: 'nowrap',
+          }}>
+            {role.label}
+          </span>
         </div>
       </nav>
 

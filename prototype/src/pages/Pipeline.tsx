@@ -17,16 +17,17 @@ const STAGES = [
     icon: '⚙️', title: 'Risk Scoring Engine', desc: 'Deterministic algorithm computes a 0–100 risk score from session parameters.',
     data: `{
   "student_id": "STU-0247",
-  "session_risk": 89,
-  "risk_level": "HIGH",
+  "session_risk": 57,
+  "risk_level": "MODERATE",
   "factors": {
-    "duration_score": 29.75,
-    "prompt_score": 33.6,
+    "duration_score": 25.5,
+    "prompt_score": 6.3,
     "verification_penalty": 25,
-    "total_raw": 88.35,
-    "capped_at_100": 89
+    "total_raw": 56.8,
+    "capped_at_100": 57
   },
-  "threshold_exceeded": true
+  "formula": "duration*0.3 + prompts*0.15 + penalty",
+  "threshold_exceeded": false
 }`,
   },
   {

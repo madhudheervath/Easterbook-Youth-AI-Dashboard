@@ -12,9 +12,9 @@ interface Session {
 }
 
 function calcRisk(dur: number, prompts: number, verification: string): number {
-  let score = dur * 0.35 + prompts * 0.8
+  let score = dur * 0.3 + prompts * 0.15
   if (verification === 'no') score += 25
-  else if (verification === 'partial') score += 12
+  else if (verification === 'partial') score += 10
   return Math.min(100, Math.max(0, Math.round(score)))
 }
 
