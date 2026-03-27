@@ -78,15 +78,17 @@ export default function Educator() {
 
       <div className="card" style={{ marginBottom: 24 }}>
         <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 12 }}>7-Day Class Risk Trend</h3>
-        <ResponsiveContainer width="100%" height={180}>
-          <LineChart data={TREND_DATA}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-            <XAxis dataKey="day" tick={{ fontSize: 12, fill: '#64748B' }} />
-            <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#64748B' }} />
-            <Tooltip />
-            <Line type="monotone" dataKey="risk" stroke="#3B82F6" strokeWidth={2.5} dot={{ r: 4, fill: '#3B82F6' }} />
-          </LineChart>
-        </ResponsiveContainer>
+        <div style={{ width: '100%', height: 180, minHeight: 180 }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={TREND_DATA}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <XAxis dataKey="day" tick={{ fontSize: 12, fill: '#64748B' }} />
+              <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#64748B' }} />
+              <Tooltip />
+              <Line type="monotone" dataKey="risk" stroke="#3B82F6" strokeWidth={2.5} dot={{ r: 4, fill: '#3B82F6' }} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
       </div>
 
       <div className="card">
