@@ -49,10 +49,10 @@ export default function ProtoLayout({ children }: { children: ReactNode }) {
             <div className="help-step">
               <div className="help-step-num">1</div>
               <div className="help-step-text">
-                <h3>Student Logs a Session</h3>
-                <p>Navigate to the <strong>Student Portal</strong> and fill out the session log form — select a subject, choose a task type, set duration and prompt count, then indicate whether you verified the AI output. The system instantly calculates a 0–100 risk score using the formula: <em>duration &times; 0.3 + prompts &times; 0.15 + verification penalty</em>. A colour-coded meter (green/amber/red) shows the result and contextual tips appear for high-risk sessions.</p>
+                <h3>Student Logs a Session &amp; Learns</h3>
+                <p>Navigate to the <strong>Student Portal</strong> which has two tabs: <strong>Session Logger</strong> and <strong>Training Program</strong>. In the Session Logger, fill out the form — select a subject, choose a task type, set duration and prompt count, then indicate whether you verified the AI output. The system instantly calculates a 0–100 risk score using the formula: <em>duration &times; 0.3 + prompts &times; 0.15 + verification penalty</em>. A colour-coded meter (green/amber/red) shows the result and context-aware educational lessons appear based on the session.</p>
                 <div style={{ background: '#F0F4FA', borderRadius: 8, padding: '10px 14px', marginTop: 8, fontSize: '0.78rem', color: 'var(--text-secondary)', border: '1px solid var(--border)' }}>
-                  <strong style={{ color: 'var(--navy)' }}>What you'll see:</strong> A form with subject dropdown, task type pills, duration slider, prompt count input, and verification toggles. Below: KPI tiles (sessions, avg duration, avg risk) and a scrollable recent-sessions list with risk badges.
+                  <strong style={{ color: 'var(--navy)' }}>What you'll see:</strong> Session Logger tab with form, KPI tiles, risk scores, and contextual educational feedback. Training Program tab with 5 interactive modules covering automation bias, verification habits, session management, prompt writing, and AI as a learning partner — plus a certificate progress tracker.
                 </div>
               </div>
             </div>

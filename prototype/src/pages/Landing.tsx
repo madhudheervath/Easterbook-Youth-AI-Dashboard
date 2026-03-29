@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 
 const FEATURES = [
+  { icon: '📚', title: 'AI Literacy Training', desc: 'A 5-module training program that teaches students to use AI responsibly — from understanding automation bias to writing effective prompts.' },
   { icon: '📊', title: 'Proactive Monitoring', desc: 'Track AI prompt volume, session duration, and verification behaviors across all student cohorts in real time.' },
-  { icon: '🧠', title: 'Cognitive Alerts', desc: 'Detect automation bias patterns and trigger verification checkpoints before students submit unverified work.' },
-  { icon: '💪', title: 'Physical Wellness', desc: 'Identify sustained sessions correlating with eye strain and musculoskeletal discomfort. Intervene before harm.' },
+  { icon: '🧠', title: 'Smart Interventions', desc: 'Context-aware nudges triggered by risky usage patterns. Educators send targeted reminders before cognitive dependency sets in.' },
 ]
 
 const STEPS = [
@@ -27,7 +27,7 @@ export default function Landing() {
           Eastbrook AI Analytics<br />&amp; Intervention Platform
         </h1>
         <p style={{ fontSize: 'clamp(0.88rem, 1.2vw, 1.05rem)', color: 'var(--text-secondary)', maxWidth: 640, margin: '0 auto 32px', lineHeight: 1.7 }}>
-          A proactive monitoring system that detects risky AI usage patterns among students and empowers educators to intervene before cognitive dependency and physical strain take hold.
+          A training and monitoring platform that educates students on healthy AI usage, detects risky patterns in real time, and empowers educators to intervene before cognitive dependency and physical strain take hold.
         </p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
           <Link to="/student" className="btn btn-primary">Student Portal</Link>
