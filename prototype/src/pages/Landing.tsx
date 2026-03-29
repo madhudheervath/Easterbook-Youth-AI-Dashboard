@@ -19,11 +19,6 @@ export default function Landing() {
   return (
     <div>
       <section style={{ textAlign: 'center', padding: '32px 0 28px' }}>
-        <div style={{ display: 'inline-block', marginBottom: 16 }}>
-          <span className="badge badge-blue" style={{ fontSize: '0.78rem', padding: '4px 16px' }}>
-            Saint Louis University &middot; MIF 2026 &middot; Information Systems
-          </span>
-        </div>
         <h1 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)', fontWeight: 800, color: 'var(--navy)', lineHeight: 1.2, marginBottom: 12 }}>
           Eastbrook AI Analytics<br />&amp; Intervention Platform
         </h1>
