@@ -113,11 +113,21 @@ A standalone light-themed React app demonstrating the proposed TO-BE interventio
 - **Dependencies**: react, react-dom, react-router-dom, recharts (own package.json)
 
 ### Pages
-1. **Landing** (`/`) — Hero, 3 feature cards, 5-step pipeline diagram, KPI stats
-2. **Student Portal** (`/student`) — Session log form with live risk scoring (formula: duration*0.3 + prompts*0.15 + verification penalty, capped 0-100)
-3. **Educator Console** (`/educator`) — 15-student roster table, color-coded risk, nudge modal with 3 intervention templates, 7-day trend chart
-4. **Data Pipeline** (`/pipeline`) — Animated 5-stage pipeline demo with sample JSON at each stage
-5. **RACI Matrix** (`/matrix`) — Responsibility matrix table, narrative, project timeline
+1. **Landing** (`/`) — Hero, 3 feature cards, 5-step pipeline diagram, KPI stats, explore cards
+2. **Student Portal** (`/student`) — Two tabs: Session Logger (form with live risk scoring) and Training Program (5 interactive modules + certificate)
+3. **Educator Console** (`/educator`) — 15-student roster, color-coded risk, nudge modal with 3 templates, 7-day trend chart
+4. **Analytics Dashboard** (`/dashboard`) — AS-IS analysis with 7 interactive charts across 3 sections (Cognitive, Physical, Social), 5 KPI tiles, time-range & focus filters, at-risk student table, Key Insights panel with academic citations
+5. **Data Pipeline** (`/pipeline`) — Animated 5-stage pipeline demo with sample JSON at each stage
+6. **RACI Matrix** (`/matrix`) — Responsibility matrix table, narrative, project timeline
+
+### Dashboard Data Sources (All from real dataset)
+- KPIs: 14,119 prompts, 8.6 hrs, 56% verification, 7.1/10 eye dryness, 152 at-risk (from hero_stats.json)
+- Daily data: 15-day series from daily_totals.json
+- Verification by complexity: Low 66%, Med 54%, High 40% (from slope.json)
+- Reliance distribution: 12.4% over / 84.1% appropriate / 3.5% under (from radar.json)
+- Physical symptoms: Eye dryness 2.39 (short) to 8.39 (long sessions) (from dumbbell.json)
+- Social behaviors: 37% social messaging, 28.6% serious topics, 13% PII (from packed_bubble.json)
+- Behavioral radar: 5-axis comparison by reliance type (from radar.json)
 
 ### Prototype File Structure
 ```
@@ -136,6 +146,7 @@ prototype/
 │       ├── Landing.tsx
 │       ├── Student.tsx
 │       ├── Educator.tsx
+│       ├── Dashboard.tsx
 │       ├── Pipeline.tsx
 │       └── Matrix.tsx
 ```

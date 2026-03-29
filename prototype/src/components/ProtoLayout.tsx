@@ -71,6 +71,16 @@ export default function ProtoLayout({ children }: { children: ReactNode }) {
             <div className="help-step">
               <div className="help-step-num">3</div>
               <div className="help-step-text">
+                <h3>Analytics Dashboard</h3>
+                <p>The <strong>Dashboard</strong> presents the AS-IS analysis from 12,000 student-day observations (400 students &times; 15 days). It covers three domains: <strong>Cognitive &amp; AI Usage</strong> (prompt volume, verification rates by complexity, reliance distribution), <strong>Physical Health</strong> (screen time vs eye dryness, session duration vs symptoms), and <strong>Social &amp; Emotional</strong> (PII sharing, social messaging, behavioral radar by reliance type).</p>
+                <div style={{ background: '#F0F4FA', borderRadius: 8, padding: '10px 14px', marginTop: 8, fontSize: '0.78rem', color: 'var(--text-secondary)', border: '1px solid var(--border)' }}>
+                  <strong style={{ color: 'var(--navy)' }}>What you'll see:</strong> Five KPI tiles with academic citations, 7 interactive charts across three focus areas, an at-risk student table, and a Key Insights panel with data-backed findings. Use the time-range toggle (D1–D7, D8–D15, All) and Focus filter (Cognitive, Physical, Social) to explore specific dimensions.
+                </div>
+              </div>
+            </div>
+            <div className="help-step">
+              <div className="help-step-num">4</div>
+              <div className="help-step-text">
                 <h3>Data Pipeline &amp; Audit Trail</h3>
                 <p>The <strong>Data Pipeline</strong> page visualises how data flows through the system: from raw student session log &rarr; risk scoring engine &rarr; analytics aggregation &rarr; educator alert &rarr; intervention recorded. Click "Run Demo" to watch it animate stage-by-stage, or step through manually.</p>
                 <div style={{ background: '#F0F4FA', borderRadius: 8, padding: '10px 14px', marginTop: 8, fontSize: '0.78rem', color: 'var(--text-secondary)', border: '1px solid var(--border)' }}>
