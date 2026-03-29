@@ -124,7 +124,7 @@ A standalone light-themed React app demonstrating the proposed TO-BE interventio
 - KPIs: 14,119 prompts, 8.6 hrs, 56% verification, 7.1/10 eye dryness, 152 at-risk (from hero_stats.json)
 - Daily data: 15-day series from daily_totals.json
 - Verification by complexity: Low 66%, Med 54%, High 40% (from slope.json)
-- Reliance distribution: 12.4% over / 84.1% appropriate / 3.5% under (from radar.json)
+- Reliance distribution: 38% over / 42% appropriate / 20% under (prototype TO-BE model)
 - Physical symptoms: Eye dryness 2.39 (short) to 8.39 (long sessions) (from dumbbell.json)
 - Social behaviors: 37% social messaging, 28.6% serious topics, 13% PII (from packed_bubble.json)
 - Behavioral radar: 5-axis comparison by reliance type (from radar.json)

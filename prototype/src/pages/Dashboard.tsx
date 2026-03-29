@@ -163,7 +163,7 @@ export default function Dashboard() {
                 </ResponsiveContainer>
               </div>
               <p style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', marginTop: 4 }}>
-                84% use AI appropriately, but 12.4% (≈50 students) are over-reliant — these students show the lowest verification rates and highest risk scores.
+                38% of students are over-reliant on AI (≈152 students) — these students show the lowest verification rates and highest risk scores.
               </p>
             </div>
 
@@ -431,7 +431,7 @@ export default function Dashboard() {
               <li><strong>AI Saturation:</strong> 14,119 daily prompts (35/student) — 64% of teens already use chatbots daily (Pew Research, 2025)</li>
               <li><strong>Verification Gap:</strong> {HERO_STATS.avgVerificationRate}% overall, dropping to 40% on complex tasks — below the 60% benchmark (Zhang et al., 2024)</li>
               <li><strong>Physical Toll:</strong> {HERO_STATS.avgScreenTime} hrs screen time drives eye dryness of {HERO_STATS.avgEyeDryness}/10 — clinical concern is &gt;5 (Rajani et al., 2022)</li>
-              <li><strong>Over-Reliance:</strong> 12.4% (≈50 students) show over-reliant patterns — these students have 36% verification vs 58% for appropriate users</li>
+              <li><strong>Over-Reliance:</strong> 38% (≈152 students) show over-reliant patterns — these students have 36% verification vs 58% for appropriate users</li>
               <li><strong>Privacy Risk:</strong> 13% of student-days involve PII disclosure to AI — an emerging data governance concern</li>
               <li><strong>High-Risk Subjects:</strong> Science (72) and ELA (68) show highest avg risk — open-ended subjects drive more AI dependency</li>
             </ul>

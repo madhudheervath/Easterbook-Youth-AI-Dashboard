@@ -58,9 +58,9 @@ export const VERIFY_BY_COMPLEXITY = [
 ]
 
 export const RELIANCE_DIST = [
-  { name: 'Over-Reliant', value: 12.4, color: '#EF4444', count: 50 },
-  { name: 'Appropriate', value: 84.1, color: '#3B82F6', count: 336 },
-  { name: 'Under-Reliant', value: 3.5, color: '#10B981', count: 14 },
+  { name: 'Over-Reliant', value: 38, color: '#EF4444', count: 152 },
+  { name: 'Appropriate', value: 42, color: '#3B82F6', count: 168 },
+  { name: 'Under-Reliant', value: 20, color: '#10B981', count: 80 },
 ]
 
 export const SESSION_VS_SYMPTOMS = [
