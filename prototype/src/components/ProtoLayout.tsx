@@ -4,6 +4,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 function getRoleBadge(path: string): { label: string; color: string } {
   if (path.startsWith('/student')) return { label: 'Student', color: '#3B82F6' }
   if (path.startsWith('/educator')) return { label: 'Educator', color: '#10B981' }
+  if (path.startsWith('/dashboard')) return { label: 'Analyst', color: '#8B5CF6' }
   if (path.startsWith('/pipeline')) return { label: 'Admin', color: '#F59E0B' }
   if (path.startsWith('/matrix')) return { label: 'Admin', color: '#F59E0B' }
   return { label: 'Visitor', color: '#94A3B8' }
@@ -24,7 +25,8 @@ export default function ProtoLayout({ children }: { children: ReactNode }) {
           <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Home</NavLink>
           <NavLink to="/student" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Student</NavLink>
           <NavLink to="/educator" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Educator</NavLink>
-          <NavLink to="/pipeline" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Data Pipeline</NavLink>
+          <NavLink to="/dashboard" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Dashboard</NavLink>
+          <NavLink to="/pipeline" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Pipeline</NavLink>
           <NavLink to="/matrix" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>RACI Matrix</NavLink>
           <span style={{
             padding: '3px 10px', borderRadius: 12, fontSize: '0.72rem',

@@ -32,6 +32,7 @@ export default function Landing() {
         <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
           <Link to="/student" className="btn btn-primary">Student Portal</Link>
           <Link to="/educator" className="btn btn-outline">Educator Console</Link>
+          <Link to="/dashboard" className="btn btn-outline">Dashboard</Link>
           <Link to="/pipeline" className="btn btn-outline">Data Pipeline</Link>
         </div>
       </section>
@@ -90,8 +91,11 @@ export default function Landing() {
             <Link to="/educator" className="btn" style={{ background: '#10B981', color: '#fff' }}>
               👩‍🏫 Educator Console
             </Link>
+            <Link to="/dashboard" className="btn" style={{ background: '#8B5CF6', color: '#fff' }}>
+              📊 Analytics Dashboard
+            </Link>
             <Link to="/pipeline" className="btn" style={{ background: '#F59E0B', color: '#fff' }}>
-              🔧 Admin / Data Pipeline
+              🔧 Data Pipeline
             </Link>
           </div>
         </div>
