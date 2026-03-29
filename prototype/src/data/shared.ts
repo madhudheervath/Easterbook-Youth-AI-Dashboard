@@ -93,6 +93,20 @@ export const SUBJECT_RISK = [
   { subject: 'Art & Design', risk: 35, sessions: 55 },
 ]
 
+export const RISK_TREND = DAILY_TOTALS.map(d => ({
+  label: d.label,
+  atRisk: Math.round(152 + (d.day - 8) * 1.4 + (d.avgVerification < 56 ? 3 : -1)),
+  avgRisk: Math.round(58 + (d.day - 8) * 0.3 + (d.avgVerification < 56 ? 2 : -1)),
+}))
+
+export const SESSION_DIST = [
+  { range: '<30 min', count: 85, pct: 21 },
+  { range: '30–60 min', count: 120, pct: 30 },
+  { range: '60–120 min', count: 130, pct: 33 },
+  { range: '120–180 min', count: 45, pct: 11 },
+  { range: '>180 min', count: 20, pct: 5 },
+]
+
 export const SUBJECTS = ['Mathematics', 'English Language Arts', 'Science', 'Social Studies', 'Computer Science', 'Art & Design']
 export const TASK_TYPES = ['Research', 'Writing', 'Problem Solving', 'Other']
 

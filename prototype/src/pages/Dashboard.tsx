@@ -8,6 +8,7 @@ import {
 import {
   ROSTER, HERO_STATS, DAILY_TOTALS, VERIFY_BY_COMPLEXITY, RELIANCE_DIST,
   SESSION_VS_SYMPTOMS, SOCIAL_BEHAVIOR, RADAR_DATA, SUBJECT_RISK,
+  RISK_TREND, SESSION_DIST,
   AT_RISK_THRESHOLD, riskColor,
 } from '../data/shared'
 
@@ -16,20 +17,6 @@ const AT_RISK_STUDENTS = ROSTER
   .sort((a, b) => b.riskScore - a.riskScore)
 
 const ALL_STUDENTS_SORTED = [...ROSTER].sort((a, b) => b.riskScore - a.riskScore)
-
-const RISK_TREND = DAILY_TOTALS.map(d => ({
-  label: d.label,
-  atRisk: Math.round(152 + (d.day - 8) * 1.4 + (d.avgVerification < 56 ? 3 : -1)),
-  avgRisk: Math.round(58 + (d.day - 8) * 0.3 + (d.avgVerification < 56 ? 2 : -1)),
-}))
-
-const SESSION_DIST = [
-  { range: '<30 min', count: 85, pct: 21 },
-  { range: '30–60 min', count: 120, pct: 30 },
-  { range: '60–120 min', count: 130, pct: 33 },
-  { range: '120–180 min', count: 45, pct: 11 },
-  { range: '>180 min', count: 20, pct: 5 },
-]
 
 type Focus = 'all' | 'cognitive' | 'physical' | 'social'
 type TimeRange = 'week1' | 'week2' | 'all'
