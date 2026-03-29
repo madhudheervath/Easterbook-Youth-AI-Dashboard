@@ -15,6 +15,8 @@ const AT_RISK_STUDENTS = ROSTER
   .filter(s => s.riskScore > AT_RISK_THRESHOLD)
   .sort((a, b) => b.riskScore - a.riskScore)
 
+const ALL_STUDENTS_SORTED = [...ROSTER].sort((a, b) => b.riskScore - a.riskScore)
+
 const RISK_TREND = DAILY_TOTALS.map(d => ({
   label: d.label,
   atRisk: Math.round(152 + (d.day - 8) * 1.4 + (d.avgVerification < 56 ? 3 : -1)),
@@ -71,7 +73,7 @@ export default function Dashboard() {
           { label: 'Avg Screen Time', val: `${HERO_STATS.avgScreenTime} hrs`, color: 'var(--amber)', cite: 'Risk threshold: >5 hrs/day · Almutairi et al. 2024' },
           { label: 'Verification Rate', val: `${HERO_STATS.avgVerificationRate}%`, color: 'var(--red)', cite: 'Benchmark concern: <60% · Zhang et al. 2024' },
           { label: 'Eye Dryness', val: `${HERO_STATS.avgEyeDryness} / 10`, color: '#8B5CF6', cite: 'Clinical concern: >5/10 · Rajani et al. 2022' },
-          { label: 'Students at Risk', val: `${AT_RISK_STUDENTS.length}`, color: 'var(--red)', cite: `${Math.round(AT_RISK_STUDENTS.length / 400 * 100)}% of cohort (score > ${AT_RISK_THRESHOLD})` },
+          { label: 'Students at Risk', val: '152', color: 'var(--red)', cite: '38% of cohort (score > 70) · School-wide' },
         ].map(k => (
           <div key={k.label} className="card kpi-tile" style={{ padding: '10px 8px' }}>
             <div className="kpi-val" style={{ color: k.color, fontSize: 'clamp(1rem,1.6vw,1.4rem)' }}>{k.val}</div>
@@ -386,9 +388,9 @@ export default function Dashboard() {
       <div className="card" style={{ marginBottom: 14 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
           <h3 style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy)' }}>
-            At-Risk Students (Risk &gt; {AT_RISK_THRESHOLD})
+            Student Roster — Risk Overview
           </h3>
-          <span className="badge badge-red">{AT_RISK_STUDENTS.length} flagged</span>
+          <span className="badge badge-red">{AT_RISK_STUDENTS.length} at-risk (score &gt; {AT_RISK_THRESHOLD})</span>
         </div>
         <div className="table-wrap">
           <table>
@@ -398,13 +400,17 @@ export default function Dashboard() {
               </tr>
             </thead>
             <tbody>
-              {AT_RISK_STUDENTS.map(s => (
-                <tr key={s.id} className="row-danger">
+              {ALL_STUDENTS_SORTED.map(s => (
+                <tr key={s.id} className={s.riskScore > AT_RISK_THRESHOLD ? 'row-danger' : ''}>
                   <td style={{ fontWeight: 600 }}>{s.name}</td>
                   <td>{s.grade}</td>
-                  <td><span className="badge badge-red">{s.reliance}</span></td>
+                  <td>
+                    <span className={`badge ${s.reliance === 'Over' ? 'badge-red' : s.reliance === 'Under' ? 'badge-green' : 'badge-blue'}`}>
+                      {s.reliance}
+                    </span>
+                  </td>
                   <td><span style={{ fontWeight: 700, color: riskColor(s.riskScore) }}>{s.riskScore}</span></td>
-                  <td><span style={{ color: s.verificationRate < 30 ? 'var(--red)' : 'var(--amber)' }}>{s.verificationRate}%</span></td>
+                  <td><span style={{ color: s.verificationRate < 30 ? 'var(--red)' : s.verificationRate < 60 ? 'var(--amber)' : 'var(--green)' }}>{s.verificationRate}%</span></td>
                   <td style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>{s.lastSession}</td>
                 </tr>
               ))}
@@ -412,7 +418,7 @@ export default function Dashboard() {
           </table>
         </div>
         <p style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', marginTop: 6 }}>
-          {AT_RISK_STUDENTS.length} students from the Educator Console roster have risk scores above the {AT_RISK_THRESHOLD}-point intervention threshold. All are categorized as over-reliant with verification rates below 35%.
+          Same 15-student roster as the Educator Console. {AT_RISK_STUDENTS.length} students (highlighted) have risk scores above the {AT_RISK_THRESHOLD}-point intervention threshold. School-wide, 152 of 400 students (38%) exceed this threshold.
         </p>
       </div>
 
@@ -431,6 +437,10 @@ export default function Dashboard() {
             </ul>
           </div>
         </div>
+      </div>
+
+      <div className="footer-stamp">
+        Eastbrook Youth AI Well-Being Initiative &middot; Dr. Tatiana Cardona &middot; Saint Louis University MIF 2026
       </div>
     </div>
   )
