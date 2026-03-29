@@ -209,28 +209,28 @@ export default function Student() {
       <h1 className="section-title">🎓 Student Portal</h1>
       <p className="section-sub">Log your AI sessions, learn healthy AI habits, and track your progress toward responsible AI usage.</p>
 
-      <div style={{ display: 'flex', gap: 4, marginBottom: 20 }}>
+      <div style={{ display: 'flex', gap: 0, marginBottom: 16 }}>
         <button
           className={`btn ${activeTab === 'log' ? 'btn-primary' : 'btn-outline'}`}
           onClick={() => setActiveTab('log')}
-          style={{ borderRadius: '8px 0 0 8px' }}
+          style={{ borderRadius: '7px 0 0 7px' }}
         >
           📝 Session Logger
         </button>
         <button
           className={`btn ${activeTab === 'learn' ? 'btn-primary' : 'btn-outline'}`}
           onClick={() => setActiveTab('learn')}
-          style={{ borderRadius: '0 8px 8px 0' }}
+          style={{ borderRadius: '0 7px 7px 0' }}
         >
           📚 Training Program
         </button>
       </div>
 
       {activeTab === 'log' && (
-        <div className="grid-2" style={{ gap: 24, alignItems: 'start' }}>
+        <div className="grid-2" style={{ gap: 16, alignItems: 'start' }}>
           <div>
-            <div className="card" style={{ marginBottom: 20 }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 16 }}>Log New Session</h3>
+            <div className="card" style={{ marginBottom: 14 }}>
+              <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 12 }}>Log New Session</h3>
 
               <div className="form-group">
                 <label className="form-label">Subject</label>
@@ -283,7 +283,7 @@ export default function Student() {
             </div>
 
             {lastRisk !== null && (
-              <div className="card" style={{ borderLeft: `4px solid ${riskColor(lastRisk)}`, marginBottom: 20 }}>
+              <div className="card" style={{ borderLeft: `4px solid ${riskColor(lastRisk)}`, marginBottom: 14 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                   <span style={{ fontWeight: 700, color: 'var(--navy)' }}>Session Risk Score</span>
                   <span className={`badge ${lastRisk <= 35 ? 'badge-green' : lastRisk <= 65 ? 'badge-amber' : 'badge-red'}`}>
@@ -327,7 +327,7 @@ export default function Student() {
           </div>
 
           <div>
-            <div className="grid-3" style={{ marginBottom: 20, gap: 12 }}>
+            <div className="grid-3" style={{ marginBottom: 12, gap: 10 }}>
               <div className="card kpi-tile">
                 <div className="kpi-val" style={{ color: 'var(--accent)' }}>{sessions.length}</div>
                 <div className="kpi-label">Sessions</div>
@@ -342,22 +342,22 @@ export default function Student() {
               </div>
             </div>
 
-            <div className="card" style={{ marginBottom: 20 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--navy)' }}>Training Progress</h3>
-                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--accent)' }}>{completedCount}/{totalModules} complete</span>
+            <div className="card" style={{ marginBottom: 12 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                <h3 style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--navy)' }}>Training Progress</h3>
+                <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--accent)' }}>{completedCount}/{totalModules} complete</span>
               </div>
-              <div className="risk-meter" style={{ height: 10 }}>
+              <div className="risk-meter" style={{ height: 8 }}>
                 <div className="risk-meter-fill" style={{ width: `${progressPct}%`, background: 'var(--accent)' }} />
               </div>
-              <p style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: 6 }}>
+              <p style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 4 }}>
                 Complete all 5 modules to earn your Healthy AI Usage certificate
               </p>
             </div>
 
             <div className="card">
-              <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 12 }}>Recent Sessions</h3>
-              <div style={{ maxHeight: 320, overflowY: 'auto' }}>
+              <h3 style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 10 }}>Recent Sessions</h3>
+              <div style={{ maxHeight: 280, overflowY: 'auto' }}>
                 {sessions.map(s => (
                   <div key={s.id} style={{
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -382,25 +382,25 @@ export default function Student() {
 
       {activeTab === 'learn' && (
         <div>
-          <div className="card" style={{ marginBottom: 24, background: 'var(--navy)', color: '#fff', padding: '24px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+          <div className="card" style={{ marginBottom: 16, background: 'var(--navy)', color: '#fff', padding: '18px 20px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
               <div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: 4 }}>Healthy AI Usage Training Program</h3>
-                <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,.7)', margin: 0 }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 800, marginBottom: 2 }}>Healthy AI Usage Training Program</h3>
+                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,.7)', margin: 0 }}>
                   5 modules designed to help you build responsible, effective AI study habits
                 </p>
               </div>
               <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#93C5FD' }}>{progressPct}%</div>
-                <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,.6)' }}>{completedCount} of {totalModules} complete</div>
+                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#93C5FD' }}>{progressPct}%</div>
+                <div style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,.6)' }}>{completedCount} of {totalModules} complete</div>
               </div>
             </div>
-            <div className="risk-meter" style={{ marginTop: 16, background: 'rgba(255,255,255,.15)', height: 8 }}>
+            <div className="risk-meter" style={{ marginTop: 12, background: 'rgba(255,255,255,.15)', height: 6 }}>
               <div className="risk-meter-fill" style={{ width: `${progressPct}%`, background: '#93C5FD' }} />
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {TRAINING_MODULES.map(mod => {
               const isCompleted = completedModules.has(mod.id)
               const isExpanded = expandedModule === mod.id
@@ -475,19 +475,18 @@ export default function Student() {
             })}
           </div>
 
-          <div className="card" style={{ marginTop: 24, background: '#F0F7FF', border: '1.5px solid var(--accent)', textAlign: 'center', padding: '28px' }}>
-            <div style={{ fontSize: '2rem', marginBottom: 8 }}>🏆</div>
-            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--navy)', marginBottom: 6 }}>
+          <div className="card" style={{ marginTop: 16, background: '#F0F7FF', border: '1.5px solid var(--accent)', textAlign: 'center', padding: '20px' }}>
+            <div style={{ fontSize: '1.6rem', marginBottom: 6 }}>🏆</div>
+            <h3 style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--navy)', marginBottom: 4 }}>
               Healthy AI Usage Certificate
             </h3>
-            <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', maxWidth: 480, margin: '0 auto 16px' }}>
-              Complete all 5 training modules to earn your certificate. This demonstrates your understanding
-              of responsible AI usage practices and qualifies you for advanced AI tool access.
+            <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', maxWidth: 460, margin: '0 auto 12px' }}>
+              Complete all 5 training modules to earn your certificate and qualify for advanced AI tool access.
             </p>
-            <div className="risk-meter" style={{ maxWidth: 300, margin: '0 auto 12px' }}>
+            <div className="risk-meter" style={{ maxWidth: 280, margin: '0 auto 8px' }}>
               <div className="risk-meter-fill" style={{ width: `${progressPct}%`, background: progressPct === 100 ? 'var(--green)' : 'var(--accent)' }} />
             </div>
-            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: progressPct === 100 ? 'var(--green)' : 'var(--text-secondary)' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: progressPct === 100 ? 'var(--green)' : 'var(--text-secondary)' }}>
               {progressPct === 100 ? '🎉 Certificate Earned!' : `${completedCount} of ${totalModules} modules completed`}
             </span>
           </div>

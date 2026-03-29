@@ -17,7 +17,7 @@ const STEPS = [
 export default function Landing() {
   return (
     <div>
-      <section style={{ textAlign: 'center', padding: '48px 0 40px' }}>
+      <section style={{ textAlign: 'center', padding: '32px 0 28px' }}>
         <div style={{ display: 'inline-block', marginBottom: 16 }}>
           <span className="badge badge-blue" style={{ fontSize: '0.78rem', padding: '4px 16px' }}>
             Saint Louis University &middot; MIF 2026 &middot; Information Systems
@@ -36,19 +36,19 @@ export default function Landing() {
         </div>
       </section>
 
-      <section style={{ marginBottom: 48 }}>
+      <section style={{ marginBottom: 28 }}>
         <div className="grid-3">
           {FEATURES.map(f => (
             <div className="card" key={f.title} style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: '2rem', marginBottom: 8 }}>{f.icon}</div>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 6 }}>{f.title}</h3>
-              <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{f.desc}</p>
+              <div style={{ fontSize: '1.6rem', marginBottom: 6 }}>{f.icon}</div>
+              <h3 style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 4 }}>{f.title}</h3>
+              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{f.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section style={{ marginBottom: 48 }}>
+      <section style={{ marginBottom: 28 }}>
         <h2 className="section-title" style={{ textAlign: 'center' }}>How the System Works</h2>
         <p className="section-sub" style={{ textAlign: 'center', margin: '0 auto 28px' }}>
           From task assignment to intervention — the 5-stage pipeline that transforms raw AI usage data into actionable educator alerts.
@@ -77,10 +77,10 @@ export default function Landing() {
         </div>
       </section>
 
-      <section style={{ marginBottom: 48 }}>
-        <div className="card" style={{ background: 'var(--navy)', color: '#fff', textAlign: 'center', padding: '32px 24px' }}>
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: 8 }}>Explore the System</h3>
-          <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,.7)', marginBottom: 20, maxWidth: 480, margin: '0 auto 20px' }}>
+      <section style={{ marginBottom: 28 }}>
+        <div className="card" style={{ background: 'var(--navy)', color: '#fff', textAlign: 'center', padding: '24px 20px' }}>
+          <h3 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: 6 }}>Explore the System</h3>
+          <p style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,.7)', marginBottom: 16, maxWidth: 460, margin: '0 auto 16px' }}>
             Choose a role to see the platform from different perspectives. Each portal demonstrates core functionality of the proposed MVP.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
@@ -97,8 +97,8 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="card" style={{ marginBottom: 48, padding: '28px clamp(16px,2vw,28px)' }}>
-        <h2 className="section-title" style={{ fontSize: '1rem' }}>Key Statistics from AS-IS Analysis</h2>
+      <section className="card" style={{ marginBottom: 28, padding: '20px clamp(12px,1.5vw,20px)' }}>
+        <h2 className="section-title" style={{ fontSize: '0.95rem' }}>Key Statistics from AS-IS Analysis</h2>
         <p className="section-sub">Week 7 observation window — 400 students — Days 1 through 15</p>
         <div className="grid-3" style={{ gap: 12 }}>
           {[

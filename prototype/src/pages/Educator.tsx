@@ -61,7 +61,7 @@ export default function Educator() {
       <h1 className="section-title">👩‍🏫 Educator Console</h1>
       <p className="section-sub">Monitor student AI usage in real time. Identify at-risk students and send targeted interventions.</p>
 
-      <div className="grid-3" style={{ marginBottom: 24, gap: 16 }}>
+      <div className="grid-3" style={{ marginBottom: 16, gap: 12 }}>
         <div className="card kpi-tile">
           <div className="kpi-val" style={{ color: avgRisk > 55 ? 'var(--red)' : 'var(--amber)' }}>{avgRisk}</div>
           <div className="kpi-label">Avg Class Risk Score</div>
@@ -76,8 +76,8 @@ export default function Educator() {
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: 24 }}>
-        <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 12 }}>7-Day Class Risk Trend</h3>
+      <div className="card" style={{ marginBottom: 16 }}>
+        <h3 style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 10 }}>7-Day Class Risk Trend</h3>
         <div style={{ width: '100%', height: 180, minHeight: 180 }}>
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={TREND_DATA}>
