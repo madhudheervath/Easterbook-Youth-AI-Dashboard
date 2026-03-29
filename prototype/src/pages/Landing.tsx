@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { HERO_STATS } from '../data/shared'
 
 const FEATURES = [
   { icon: '📚', title: 'AI Literacy Training', desc: 'A 5-module training program that teaches students to use AI responsibly — from understanding automation bias to writing effective prompts.' },
@@ -106,9 +107,9 @@ export default function Landing() {
         <p className="section-sub">Week 7 observation window — 400 students — Days 1 through 15</p>
         <div className="grid-3" style={{ gap: 12 }}>
           {[
-            { val: '14,119', label: 'Daily AI Prompts', color: 'var(--accent)' },
-            { val: '8.6 hrs', label: 'Avg Screen Time', color: 'var(--amber)' },
-            { val: '56%', label: 'Verification Rate', color: 'var(--red)' },
+            { val: HERO_STATS.totalDailyPrompts.toLocaleString(), label: 'Daily AI Prompts', color: 'var(--accent)' },
+            { val: `${HERO_STATS.avgScreenTime} hrs`, label: 'Avg Screen Time', color: 'var(--amber)' },
+            { val: `${HERO_STATS.avgVerificationRate}%`, label: 'Verification Rate', color: 'var(--red)' },
           ].map(k => (
             <div key={k.label} className="kpi-tile" style={{ border: '1px solid var(--border)', borderRadius: 'var(--radius)' }}>
               <div className="kpi-val" style={{ color: k.color }}>{k.val}</div>

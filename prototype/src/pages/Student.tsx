@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { calcRisk, riskColor, riskLabel, SUBJECTS, TASK_TYPES } from '../data/shared'
 
 interface Session {
   id: number
@@ -10,28 +11,6 @@ interface Session {
   risk: number
   time: string
 }
-
-function calcRisk(dur: number, prompts: number, verification: string): number {
-  let score = dur * 0.3 + prompts * 0.15
-  if (verification === 'no') score += 25
-  else if (verification === 'partial') score += 10
-  return Math.min(100, Math.max(0, Math.round(score)))
-}
-
-function riskColor(r: number) {
-  if (r <= 35) return 'var(--green)'
-  if (r <= 65) return 'var(--amber)'
-  return 'var(--red)'
-}
-
-function riskLabel(r: number) {
-  if (r <= 35) return 'Low'
-  if (r <= 65) return 'Moderate'
-  return 'High'
-}
-
-const SUBJECTS = ['Mathematics', 'English Language Arts', 'Science', 'Social Studies', 'Computer Science', 'Art & Design']
-const TASK_TYPES = ['Research', 'Writing', 'Problem Solving', 'Other']
 
 const INITIAL_SESSIONS: Session[] = [
   { id: 1, subject: 'Science', taskType: 'Research', duration: 85, prompts: 42, verification: 'no', risk: calcRisk(85, 42, 'no'), time: '2 hours ago' },

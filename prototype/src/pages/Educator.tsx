@@ -1,29 +1,14 @@
 import { useState } from 'react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
+import { ROSTER, AT_RISK_THRESHOLD } from '../data/shared'
 
-interface Student {
+interface EducatorStudent {
   id: number; name: string; grade: string; reliance: string
   riskScore: number; lastSession: string; verificationRate: number
   nudged: boolean
 }
 
-const MOCK_STUDENTS: Student[] = [
-  { id: 1, name: 'Aiden M.', grade: '8th', reliance: 'Over', riskScore: 82, lastSession: '25 min ago', verificationRate: 32, nudged: false },
-  { id: 2, name: 'Sofia R.', grade: '7th', reliance: 'Appropriate', riskScore: 41, lastSession: '1 hr ago', verificationRate: 78, nudged: false },
-  { id: 3, name: 'Jayden K.', grade: '8th', reliance: 'Over', riskScore: 91, lastSession: '10 min ago', verificationRate: 18, nudged: false },
-  { id: 4, name: 'Mia L.', grade: '7th', reliance: 'Under', riskScore: 22, lastSession: '3 hrs ago', verificationRate: 89, nudged: false },
-  { id: 5, name: 'Ethan W.', grade: '8th', reliance: 'Over', riskScore: 76, lastSession: '40 min ago', verificationRate: 29, nudged: false },
-  { id: 6, name: 'Isabella P.', grade: '7th', reliance: 'Appropriate', riskScore: 55, lastSession: '2 hrs ago', verificationRate: 62, nudged: false },
-  { id: 7, name: 'Liam D.', grade: '8th', reliance: 'Over', riskScore: 88, lastSession: '5 min ago', verificationRate: 21, nudged: false },
-  { id: 8, name: 'Ava T.', grade: '7th', reliance: 'Appropriate', riskScore: 38, lastSession: '4 hrs ago', verificationRate: 71, nudged: false },
-  { id: 9, name: 'Noah J.', grade: '8th', reliance: 'Over', riskScore: 73, lastSession: '30 min ago', verificationRate: 35, nudged: false },
-  { id: 10, name: 'Emma S.', grade: '7th', reliance: 'Under', riskScore: 19, lastSession: '6 hrs ago', verificationRate: 92, nudged: false },
-  { id: 11, name: 'Lucas B.', grade: '8th', reliance: 'Appropriate', riskScore: 48, lastSession: '1.5 hrs ago', verificationRate: 58, nudged: false },
-  { id: 12, name: 'Olivia H.', grade: '7th', reliance: 'Over', riskScore: 79, lastSession: '20 min ago', verificationRate: 27, nudged: false },
-  { id: 13, name: 'Mason G.', grade: '8th', reliance: 'Appropriate', riskScore: 44, lastSession: '2.5 hrs ago', verificationRate: 65, nudged: false },
-  { id: 14, name: 'Charlotte F.', grade: '7th', reliance: 'Under', riskScore: 15, lastSession: '8 hrs ago', verificationRate: 94, nudged: false },
-  { id: 15, name: 'James N.', grade: '8th', reliance: 'Over', riskScore: 85, lastSession: '15 min ago', verificationRate: 24, nudged: false },
-]
+const MOCK_STUDENTS: EducatorStudent[] = ROSTER.map(s => ({ ...s, nudged: false }))
 
 const TREND_DATA = [
   { day: 'Mon', risk: 52 }, { day: 'Tue', risk: 58 }, { day: 'Wed', risk: 61 },
@@ -38,12 +23,12 @@ const NUDGE_TEMPLATES = [
 
 export default function Educator() {
   const [students, setStudents] = useState(MOCK_STUDENTS)
-  const [modalStudent, setModalStudent] = useState<Student | null>(null)
+  const [modalStudent, setModalStudent] = useState<EducatorStudent | null>(null)
   const [selectedNudge, setSelectedNudge] = useState('')
   const [toast, setToast] = useState('')
 
   const avgRisk = Math.round(students.reduce((a, s) => a + s.riskScore, 0) / students.length)
-  const atRiskCount = students.filter(s => s.riskScore > 70).length
+  const atRiskCount = students.filter(s => s.riskScore > AT_RISK_THRESHOLD).length
   const avgVerify = Math.round(students.reduce((a, s) => a + s.verificationRate, 0) / students.length)
 
   const sendNudge = () => {
@@ -68,7 +53,7 @@ export default function Educator() {
         </div>
         <div className="card kpi-tile">
           <div className="kpi-val" style={{ color: 'var(--red)' }}>{atRiskCount}</div>
-          <div className="kpi-label">Students at Risk (&gt;70)</div>
+          <div className="kpi-label">Students at Risk (&gt;{AT_RISK_THRESHOLD})</div>
         </div>
         <div className="card kpi-tile">
           <div className="kpi-val" style={{ color: avgVerify < 60 ? 'var(--amber)' : 'var(--green)' }}>{avgVerify}%</div>
@@ -106,7 +91,7 @@ export default function Educator() {
             </thead>
             <tbody>
               {students.map(s => (
-                <tr key={s.id} className={s.riskScore > 70 ? 'row-danger' : ''}>
+                <tr key={s.id} className={s.riskScore > AT_RISK_THRESHOLD ? 'row-danger' : ''}>
                   <td style={{ fontWeight: 600 }}>{s.name}</td>
                   <td>{s.grade}</td>
                   <td>

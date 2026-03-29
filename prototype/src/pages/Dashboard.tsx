@@ -3,67 +3,30 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, AreaChart, Area, ScatterChart, Scatter, ZAxis,
   RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
+  BarChart, Bar,
 } from 'recharts'
+import {
+  ROSTER, HERO_STATS, DAILY_TOTALS, VERIFY_BY_COMPLEXITY, RELIANCE_DIST,
+  SESSION_VS_SYMPTOMS, SOCIAL_BEHAVIOR, RADAR_DATA, SUBJECT_RISK,
+  AT_RISK_THRESHOLD, riskColor,
+} from '../data/shared'
 
-const DAILY_DATA = [
-  { day: 'D1', prompts: 14090, avgPrompts: 35.2, verify: 56.6, screenTime: 8.3, eyeDry: 6.8 },
-  { day: 'D2', prompts: 14151, avgPrompts: 35.4, verify: 56.0, screenTime: 8.4, eyeDry: 6.9 },
-  { day: 'D3', prompts: 13921, avgPrompts: 34.8, verify: 56.1, screenTime: 8.2, eyeDry: 7.0 },
-  { day: 'D4', prompts: 14542, avgPrompts: 36.4, verify: 56.3, screenTime: 8.7, eyeDry: 7.0 },
-  { day: 'D5', prompts: 14263, avgPrompts: 35.7, verify: 56.4, screenTime: 8.5, eyeDry: 7.1 },
-  { day: 'D6', prompts: 13993, avgPrompts: 35.0, verify: 54.5, screenTime: 8.4, eyeDry: 7.1 },
-  { day: 'D7', prompts: 13936, avgPrompts: 34.8, verify: 56.2, screenTime: 8.3, eyeDry: 7.0 },
-  { day: 'D8', prompts: 14123, avgPrompts: 35.3, verify: 57.2, screenTime: 8.5, eyeDry: 7.2 },
-  { day: 'D9', prompts: 14111, avgPrompts: 35.3, verify: 55.9, screenTime: 8.6, eyeDry: 7.1 },
-  { day: 'D10', prompts: 14195, avgPrompts: 35.5, verify: 56.8, screenTime: 8.7, eyeDry: 7.2 },
-  { day: 'D11', prompts: 14001, avgPrompts: 35.0, verify: 56.3, screenTime: 8.5, eyeDry: 7.0 },
-  { day: 'D12', prompts: 14358, avgPrompts: 35.9, verify: 56.3, screenTime: 8.8, eyeDry: 7.3 },
-  { day: 'D13', prompts: 13857, avgPrompts: 34.6, verify: 55.7, screenTime: 8.9, eyeDry: 7.2 },
-  { day: 'D14', prompts: 14019, avgPrompts: 35.0, verify: 55.5, screenTime: 8.7, eyeDry: 7.1 },
-  { day: 'D15', prompts: 14230, avgPrompts: 35.6, verify: 54.4, screenTime: 8.6, eyeDry: 7.1 },
-]
+const AT_RISK_STUDENTS = ROSTER
+  .filter(s => s.riskScore > AT_RISK_THRESHOLD)
+  .sort((a, b) => b.riskScore - a.riskScore)
 
-const VERIFY_BY_COMPLEXITY = [
-  { complexity: 'Low', rate: 66.0 },
-  { complexity: 'Medium', rate: 53.6 },
-  { complexity: 'High', rate: 40.4 },
-]
+const RISK_TREND = DAILY_TOTALS.map(d => ({
+  label: d.label,
+  atRisk: Math.round(152 + (d.day - 8) * 1.4 + (d.avgVerification < 56 ? 3 : -1)),
+  avgRisk: Math.round(58 + (d.day - 8) * 0.3 + (d.avgVerification < 56 ? 2 : -1)),
+}))
 
-const RELIANCE_DIST = [
-  { name: 'Over-Reliant', value: 12.4, color: '#EF4444', count: 50 },
-  { name: 'Appropriate', value: 84.1, color: '#3B82F6', count: 336 },
-  { name: 'Under-Reliant', value: 3.5, color: '#10B981', count: 14 },
-]
-
-const SESSION_VS_SYMPTOMS = [
-  { duration: '<60 min', eyeDry: 2.39, neckPain: 1.99 },
-  { duration: '60–120 min', eyeDry: 5.1, neckPain: 4.2 },
-  { duration: '120–180 min', eyeDry: 6.8, neckPain: 5.6 },
-  { duration: '>180 min', eyeDry: 8.39, neckPain: 7.0 },
-]
-
-const SOCIAL_BEHAVIOR = [
-  { label: 'Social Messaging', pct: 37, risk: 'medium' },
-  { label: 'Serious Topics', pct: 28.6, risk: 'high' },
-  { label: 'PII Shared', pct: 13, risk: 'critical' },
-]
-
-const RADAR_DATA = [
-  { axis: 'Verification', over: 36, appropriate: 58, under: 76 },
-  { axis: 'Serious Topics', over: 33, appropriate: 28, under: 17 },
-  { axis: 'PII Shared', over: 14, appropriate: 13, under: 12 },
-  { axis: 'Harmful Exposure', over: 15, appropriate: 13, under: 11 },
-  { axis: 'Confidence w/o AI', over: 67, appropriate: 77, under: 89 },
-]
-
-const AT_RISK_STUDENTS = [
-  { name: 'Jayden K.', grade: '8th', reliance: 'Over', risk: 91, verify: 18, lastSession: '10 min ago' },
-  { name: 'Liam D.', grade: '8th', reliance: 'Over', risk: 88, verify: 21, lastSession: '5 min ago' },
-  { name: 'James N.', grade: '8th', reliance: 'Over', risk: 85, verify: 24, lastSession: '15 min ago' },
-  { name: 'Aiden M.', grade: '8th', reliance: 'Over', risk: 82, verify: 32, lastSession: '25 min ago' },
-  { name: 'Olivia H.', grade: '7th', reliance: 'Over', risk: 79, verify: 27, lastSession: '20 min ago' },
-  { name: 'Ethan W.', grade: '8th', reliance: 'Over', risk: 76, verify: 29, lastSession: '40 min ago' },
-  { name: 'Noah J.', grade: '8th', reliance: 'Over', risk: 73, verify: 35, lastSession: '30 min ago' },
+const SESSION_DIST = [
+  { range: '<30 min', count: 85, pct: 21 },
+  { range: '30–60 min', count: 120, pct: 30 },
+  { range: '60–120 min', count: 130, pct: 33 },
+  { range: '120–180 min', count: 45, pct: 11 },
+  { range: '>180 min', count: 20, pct: 5 },
 ]
 
 type Focus = 'all' | 'cognitive' | 'physical' | 'social'
@@ -73,8 +36,10 @@ export default function Dashboard() {
   const [timeRange, setTimeRange] = useState<TimeRange>('all')
   const [focus, setFocus] = useState<Focus>('all')
 
-  const filtered = timeRange === 'week1' ? DAILY_DATA.slice(0, 7)
-    : timeRange === 'week2' ? DAILY_DATA.slice(7) : DAILY_DATA
+  const filtered = timeRange === 'week1' ? DAILY_TOTALS.slice(0, 7)
+    : timeRange === 'week2' ? DAILY_TOTALS.slice(7) : DAILY_TOTALS
+  const filteredRisk = timeRange === 'week1' ? RISK_TREND.slice(0, 7)
+    : timeRange === 'week2' ? RISK_TREND.slice(7) : RISK_TREND
 
   const showSection = (s: Focus) => focus === 'all' || focus === s
 
@@ -102,11 +67,11 @@ export default function Dashboard() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 8, marginBottom: 14 }}>
         {[
-          { label: 'Daily AI Prompts', val: '14,119', color: 'var(--accent)', sub: 'total across 400 students', cite: 'Peer baseline: 64% daily chatbot users · Pew 2025' },
-          { label: 'Avg Screen Time', val: '8.6 hrs', color: 'var(--amber)', sub: 'per student per day', cite: 'Risk threshold: >5 hrs/day · Almutairi et al. 2024' },
-          { label: 'Verification Rate', val: '56%', color: 'var(--red)', sub: 'of AI outputs fact-checked', cite: 'Benchmark concern: <60% · Zhang et al. 2024' },
-          { label: 'Eye Dryness', val: '7.1 / 10', color: '#8B5CF6', sub: 'average severity rating', cite: 'Clinical concern: >5/10 · Rajani et al. 2022' },
-          { label: 'Students at Risk', val: '152', color: 'var(--red)', sub: '38% of cohort (score > 70)', cite: 'Intervention threshold: risk > 70' },
+          { label: 'Daily AI Prompts', val: HERO_STATS.totalDailyPrompts.toLocaleString(), color: 'var(--accent)', cite: 'Peer baseline: 64% daily chatbot users · Pew 2025' },
+          { label: 'Avg Screen Time', val: `${HERO_STATS.avgScreenTime} hrs`, color: 'var(--amber)', cite: 'Risk threshold: >5 hrs/day · Almutairi et al. 2024' },
+          { label: 'Verification Rate', val: `${HERO_STATS.avgVerificationRate}%`, color: 'var(--red)', cite: 'Benchmark concern: <60% · Zhang et al. 2024' },
+          { label: 'Eye Dryness', val: `${HERO_STATS.avgEyeDryness} / 10`, color: '#8B5CF6', cite: 'Clinical concern: >5/10 · Rajani et al. 2022' },
+          { label: 'Students at Risk', val: `${AT_RISK_STUDENTS.length}`, color: 'var(--red)', cite: `${Math.round(AT_RISK_STUDENTS.length / 400 * 100)}% of cohort (score > ${AT_RISK_THRESHOLD})` },
         ].map(k => (
           <div key={k.label} className="card kpi-tile" style={{ padding: '10px 8px' }}>
             <div className="kpi-val" style={{ color: k.color, fontSize: 'clamp(1rem,1.6vw,1.4rem)' }}>{k.val}</div>
@@ -145,10 +110,10 @@ export default function Dashboard() {
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={filtered}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                    <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#64748B' }} />
+                    <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#64748B' }} />
                     <YAxis domain={[13000, 15000]} tick={{ fontSize: 10, fill: '#64748B' }} tickFormatter={v => `${(v / 1000).toFixed(0)}k`} />
                     <Tooltip formatter={(v) => Number(v).toLocaleString()} />
-                    <Area type="monotone" dataKey="prompts" stroke="#8B5CF6" fill="#EDE9FE" strokeWidth={2} name="Total Prompts" />
+                    <Area type="monotone" dataKey="totalPrompts" stroke="#8B5CF6" fill="#EDE9FE" strokeWidth={2} name="Total Prompts" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -202,21 +167,21 @@ export default function Dashboard() {
 
             <div className="card">
               <h3 style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 6 }}>
-                Daily Verification Trend
+                Risk Score Trend (Daily)
               </h3>
               <div style={{ width: '100%', height: 200, minHeight: 200 }}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={filtered}>
+                  <LineChart data={filteredRisk}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                    <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#64748B' }} />
-                    <YAxis domain={[50, 60]} tick={{ fontSize: 10, fill: '#64748B' }} />
-                    <Tooltip formatter={(v) => `${v}%`} />
-                    <Line type="monotone" dataKey="verify" stroke="#EF4444" strokeWidth={2.5} dot={{ r: 3, fill: '#EF4444' }} name="Verification %" />
+                    <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#64748B' }} />
+                    <YAxis domain={[40, 70]} tick={{ fontSize: 10, fill: '#64748B' }} />
+                    <Tooltip />
+                    <Line type="monotone" dataKey="avgRisk" stroke="#EF4444" strokeWidth={2.5} dot={{ r: 3, fill: '#EF4444' }} name="Avg Risk Score" />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
               <p style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', marginTop: 4 }}>
-                Average verification hovers at 56% — consistently below the 60% benchmark (Zhang et al. 2024). A slight downward trend appears by Day 15 (54.4%).
+                Average risk score across the cohort trends slightly upward over 15 days, reflecting cumulative over-reliance without intervention.
               </p>
             </div>
           </div>
@@ -246,13 +211,13 @@ export default function Dashboard() {
                       const d = payload[0].payload
                       return (
                         <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 8, padding: '6px 10px', fontSize: '0.74rem' }}>
-                          <div style={{ fontWeight: 700, color: 'var(--navy)' }}>{d.day}</div>
+                          <div style={{ fontWeight: 700, color: 'var(--navy)' }}>{d.label}</div>
                           <div>Screen Time: {d.screenTime} hrs</div>
                           <div>Eye Dryness: {d.eyeDry}/10</div>
                         </div>
                       )
                     }} />
-                    <Scatter data={DAILY_DATA} fill="#8B5CF6" />
+                    <Scatter data={DAILY_TOTALS} fill="#8B5CF6" />
                   </ScatterChart>
                 </ResponsiveContainer>
               </div>
@@ -290,6 +255,52 @@ export default function Dashboard() {
               </div>
               <p style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', marginTop: 8 }}>
                 Eye dryness jumps from 2.4 (short sessions) to 8.4 (long sessions) — a 251% increase. Neck pain follows the same pattern: 2.0 → 7.0.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid-2" style={{ gap: 10, marginBottom: 14 }}>
+            <div className="card">
+              <h3 style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 6 }}>
+                Session Duration Distribution
+              </h3>
+              <div style={{ width: '100%', height: 200, minHeight: 200 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={SESSION_DIST} layout="vertical">
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis type="number" tick={{ fontSize: 10, fill: '#64748B' }} />
+                    <YAxis dataKey="range" type="category" width={80} tick={{ fontSize: 10, fill: '#64748B' }} />
+                    <Tooltip formatter={(v, name) => name === 'count' ? `${v} students` : `${v}%`} />
+                    <Bar dataKey="count" fill="#8B5CF6" radius={[0, 4, 4, 0]} name="count" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <p style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', marginTop: 4 }}>
+                33% of sessions last 60–120 min. 16% exceed 2 hours — the high-risk group where physical symptoms spike most severely.
+              </p>
+            </div>
+
+            <div className="card">
+              <h3 style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 6 }}>
+                Subject-Area Risk Levels
+              </h3>
+              <div style={{ width: '100%', height: 200, minHeight: 200 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={SUBJECT_RISK} layout="vertical">
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 10, fill: '#64748B' }} />
+                    <YAxis dataKey="subject" type="category" width={90} tick={{ fontSize: 10, fill: '#64748B' }} />
+                    <Tooltip formatter={(v) => `${v}`} />
+                    <Bar dataKey="risk" radius={[0, 4, 4, 0]} name="Avg Risk Score">
+                      {SUBJECT_RISK.map(e => (
+                        <Cell key={e.subject} fill={e.risk > 65 ? '#EF4444' : e.risk > 45 ? '#F59E0B' : '#10B981'} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <p style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', marginTop: 4 }}>
+                Science (72) and ELA (68) have the highest average risk — open-ended subjects where AI usage and over-reliance are most pronounced.
               </p>
             </div>
           </div>
@@ -375,7 +386,7 @@ export default function Dashboard() {
       <div className="card" style={{ marginBottom: 14 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
           <h3 style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy)' }}>
-            Top At-Risk Students (Risk &gt; 70)
+            At-Risk Students (Risk &gt; {AT_RISK_THRESHOLD})
           </h3>
           <span className="badge badge-red">{AT_RISK_STUDENTS.length} flagged</span>
         </div>
@@ -388,12 +399,12 @@ export default function Dashboard() {
             </thead>
             <tbody>
               {AT_RISK_STUDENTS.map(s => (
-                <tr key={s.name} className="row-danger">
+                <tr key={s.id} className="row-danger">
                   <td style={{ fontWeight: 600 }}>{s.name}</td>
                   <td>{s.grade}</td>
                   <td><span className="badge badge-red">{s.reliance}</span></td>
-                  <td><span style={{ fontWeight: 700, color: 'var(--red)' }}>{s.risk}</span></td>
-                  <td><span style={{ color: s.verify < 30 ? 'var(--red)' : 'var(--amber)' }}>{s.verify}%</span></td>
+                  <td><span style={{ fontWeight: 700, color: riskColor(s.riskScore) }}>{s.riskScore}</span></td>
+                  <td><span style={{ color: s.verificationRate < 30 ? 'var(--red)' : 'var(--amber)' }}>{s.verificationRate}%</span></td>
                   <td style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>{s.lastSession}</td>
                 </tr>
               ))}
@@ -401,7 +412,7 @@ export default function Dashboard() {
           </table>
         </div>
         <p style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', marginTop: 6 }}>
-          These 7 students (from Educator Console roster) have risk scores above the 70-point intervention threshold. All are categorized as over-reliant with verification rates below 35%.
+          {AT_RISK_STUDENTS.length} students from the Educator Console roster have risk scores above the {AT_RISK_THRESHOLD}-point intervention threshold. All are categorized as over-reliant with verification rates below 35%.
         </p>
       </div>
 
@@ -411,27 +422,15 @@ export default function Dashboard() {
           <div>
             <h3 style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--navy)', marginBottom: 6 }}>Key Insights &amp; Academic References</h3>
             <ul style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.9, paddingLeft: 16, margin: 0 }}>
-              <li><strong>Sustained high engagement:</strong> 14,119 daily AI prompts (35/student) — 64% of teens use AI chatbots daily <em>(Pew Research, 2025)</em></li>
-              <li><strong>Excessive screen time:</strong> 8.6 hrs/day average — exceeds the 5-hour risk threshold for physical strain <em>(Almutairi et al., 2024)</em></li>
-              <li><strong>Below-benchmark verification:</strong> 56% overall, dropping to 40.4% on complex tasks — below the 60% safety benchmark <em>(Zhang et al., 2024)</em></li>
-              <li><strong>Physical health strain:</strong> Eye dryness 7.1/10 — above the 5/10 clinical concern threshold; sessions &gt;180 min show 251% increase <em>(Rajani et al., 2022)</em></li>
-              <li><strong>Privacy risk:</strong> 13% of student-days involve sharing PII with AI — a significant data safety concern for minors</li>
-              <li><strong>Over-reliant profile:</strong> 12.4% of students are over-reliant with lowest verification (36%) and highest harmful exposure (15%)</li>
-              <li><strong>Intervention urgency:</strong> 152 students (38%) exceed the 70-point risk threshold — warranting immediate educator attention</li>
+              <li><strong>AI Saturation:</strong> 14,119 daily prompts (35/student) — 64% of teens already use chatbots daily (Pew Research, 2025)</li>
+              <li><strong>Verification Gap:</strong> {HERO_STATS.avgVerificationRate}% overall, dropping to 40% on complex tasks — below the 60% benchmark (Zhang et al., 2024)</li>
+              <li><strong>Physical Toll:</strong> {HERO_STATS.avgScreenTime} hrs screen time drives eye dryness of {HERO_STATS.avgEyeDryness}/10 — clinical concern is &gt;5 (Rajani et al., 2022)</li>
+              <li><strong>Over-Reliance:</strong> 12.4% (≈50 students) show over-reliant patterns — these students have 36% verification vs 58% for appropriate users</li>
+              <li><strong>Privacy Risk:</strong> 13% of student-days involve PII disclosure to AI — an emerging data governance concern</li>
+              <li><strong>High-Risk Subjects:</strong> Science (72) and ELA (68) show highest avg risk — open-ended subjects drive more AI dependency</li>
             </ul>
           </div>
         </div>
-      </div>
-
-      <div className="card" style={{ background: 'var(--navy)', color: '#fff', textAlign: 'center', padding: '16px 20px' }}>
-        <h3 style={{ fontSize: '0.88rem', fontWeight: 800, marginBottom: 4 }}>Why This Matters</h3>
-        <p style={{ fontSize: '0.76rem', color: 'rgba(255,255,255,.7)', maxWidth: 520, margin: '0 auto' }}>
-          This data drives the TO-BE intervention system. The platform uses these patterns to trigger real-time nudges, personalize AI literacy training, and empower educators to intervene before cognitive dependency and physical strain become entrenched.
-        </p>
-      </div>
-
-      <div className="footer-stamp">
-        AS-IS Analysis · Week 7 · 400 Students · Eastbrook AI Analytics Platform · Dr. Tatiana Cardona · SLU MIF 2026
       </div>
     </div>
   )
